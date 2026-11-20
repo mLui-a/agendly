@@ -1,32 +1,57 @@
-# React + TypeScript + Vite
+# AGENDLy
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Aplicação web do AGENDLy, feita com React, TypeScript e Vite. A versão atual implementa cadastro, login, recuperacao de senha e uma tela inicial autenticada com Supabase.
 
-Currently, two official plugins are available:
+## Requisitos
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Node.js `^20.19.0` ou `>=22.12.0` (requisito do Vite instalado no projeto).
+- npm, incluído na instalação do Node.js.
+- Acesso ao projeto Supabase usado pelo ambiente.
 
-## React Compiler
+## Configuração inicial no Windows
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+1. Clone o repositório do GitHub e abra a pasta do projeto no terminal ou editor.
+2. Instale as dependências travadas pelo projeto:
 
-## Expanding the Oxlint configuration
+   ```powershell
+   npm ci
+   ```
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
+3. Crie seu arquivo local de ambiente a partir do modelo:
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
-```
+   ```powershell
+   Copy-Item .env.example .env.local
+   ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+4. Preencha `VITE_SUPABASE_URL` e `VITE_SUPABASE_PUBLISHABLE_KEY` com os valores do projeto Supabase. Cada participante configura seu próprio `.env.local`; nunca envie esse arquivo ao GitHub nem por mensagens.
+5. Inicie o servidor local:
+
+   ```powershell
+   npm run dev
+   ```
+
+   Abra no navegador o endereço local informado pelo Vite.
+
+## Comandos disponíveis
+
+- `npm run dev`: inicia o servidor de desenvolvimento.
+- `npm run build`: verifica os tipos TypeScript e gera a versão de produção em `dist`.
+- `npm run lint`: executa o Oxlint.
+- `npm run preview`: serve localmente a versão de produção gerada.
+
+## Trabalho em dupla
+
+- As duas participantes devem ter acesso ao repositório `mLui-a/agendly` no GitHub.
+- Antes de iniciar uma tarefa, atualize sua branch a partir da `main` e confirme que não ha alterações locais que possam ser sobrescritas.
+- Para cada tarefa, use uma branch própria, faça commits pequenos e abra um pull request para revisao antes de integrar na `main`.
+- Nao compartilhe a pasta `node_modules`, `dist` ou `.env.local`. O arquivo `package-lock.json` permite reinstalar as mesmas dependências com `npm ci`.
+- Combine a revisao do pull request antes de publicar mudancas que afetem dados ou configurações do Supabase.
+
+## Estrutura principal
+
+- `src/auth/`: estado de autenticacao e protecao de rotas.
+- `src/pages/`: telas de login, recuperacao de senha, redefinicao de senha e dashboard.
+- `src/lib/supabase.ts`: cliente Supabase.
+- `public/`: arquivos estaticos servidos diretamente.
+
+O projeto usa Tailwind CSS 4 e componentes da família shadcn/ui. As dependências e versoes exatas estao descritas em `package.json` e `package-lock.json`.
